@@ -9,9 +9,9 @@ brew install --cask barmeterapp/tap/barmeter
 ```
 
 [barmeter.app](https://barmeter.app/) · [Seven readings](#seven-readings-one-glance) ·
-[Widgets](#widgets) · [Alerts](#alerts) · [Make it yours](#make-it-yours) ·
-[Light enough to forget](#light-enough-to-forget) · [Privacy](#privacy) · [Install](#install) ·
-[Support](#support)
+[Widgets](#widgets) · [Alerts](#alerts) · [History and weekly report](#history-and-weekly-report) ·
+[Make it yours](#make-it-yours) · [Light enough to forget](#light-enough-to-forget) ·
+[Privacy](#privacy) · [Install](#install) · [Support](#support)
 
 ![The CPU, RAM and Network cards as they open from the menu bar: CPU usage with its Live and 24 h chart, every core and the busiest processes; memory pressure with its breakdown; download and upload speeds with the local IP address](docs/images/cards.png)
 
@@ -48,6 +48,15 @@ Get a notification when CPU, memory, free disk space or battery crosses the limi
 there for as long as you choose. The low battery alert counts only while your Mac runs on battery,
 and Barmeter can also tell you when it is fully charged. Alerts are off until you turn them on.
 
+## History and weekly report
+
+![The weekly report window: battery, memory, temperature and storage for the week, each against the week before](docs/images/report.png)
+
+Barmeter keeps one record per hour of CPU, memory, GPU, network, disk, battery and thermal state, for
+a year or longer. Each week it puts the last one against the one before, with up to three
+recommendations that say why, what to do and their source, and can notify you when the report is
+ready. Per-app usage is optional and off by default.
+
 ## Make it yours
 
 ![Settings, CPU: show it in the menu bar, its update interval, its icon and label, the metric and the style](docs/images/settings.png)
@@ -73,6 +82,7 @@ Your Mac's business stays on your Mac.
 - Runs in the App Sandbox with Hardened Runtime.
 - No network use unless you turn on "Show public IP", which is off by default.
 - No account, no analytics, no ads.
+- History and weekly reports stay on your Mac and are never uploaded.
 - If Barmeter quits unexpectedly or stops responding, macOS's report about it stays on your Mac.
   Nothing is sent unless you choose to send it.
 
@@ -89,7 +99,7 @@ notarized by Apple. The app speaks 19 languages and follows your Mac's.
 | --- | --- |
 | Update | `brew upgrade --cask barmeter` |
 | Uninstall | `brew uninstall --cask barmeter` |
-| Uninstall and remove its settings and widget data | `brew uninstall --zap --cask barmeter` |
+| Uninstall and remove its settings, history and widget data | `brew uninstall --zap --cask barmeter` |
 
 ## Support
 
