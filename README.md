@@ -73,6 +73,8 @@ Your Mac's business stays on your Mac.
 - Runs in the App Sandbox with Hardened Runtime.
 - No network use unless you turn on "Show public IP", which is off by default.
 - No account, no analytics, no ads.
+- If Barmeter quits unexpectedly or stops responding, macOS's report about it stays on your Mac.
+  Nothing is sent unless you choose to send it.
 
 ## Install
 
@@ -92,6 +94,11 @@ notarized by Apple. The app speaks 19 languages and follows your Mac's.
 ## Support
 
 Write to [support@barmeter.app](mailto:support@barmeter.app).
+
+If Barmeter quit unexpectedly or stopped responding, choose "Send Problem Report…" in any of its
+menus, or in Settings › Support. It opens an email to us in your own mail app with the report
+attached: the app and macOS versions, your Mac's model and where the app stopped. You can read it
+first; nothing is sent until you send the email.
 
 Barmeter is free, with no ads, tracking or in-app purchases. If it is useful to you, you can chip in
 at [barmeter.app](https://barmeter.app/).
