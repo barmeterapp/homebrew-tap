@@ -1,6 +1,6 @@
 cask "barmeter" do
-  version "1.2.0"
-  sha256 "391f64c6906d5f112b0ad2edaafb1c70e26497b88bc321bde71120b1c2ba7ecb"
+  version "1.3.0"
+  sha256 "3327af5e3d4288d1b6895247e8c8ba28962212d3c1501238015a951896c0aaed"
 
   url "https://barmeter.app/download/Barmeter-#{version}.zip"
   name "Barmeter"
