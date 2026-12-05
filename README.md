@@ -34,6 +34,8 @@ Every chart switches between **Live** and **24 h**.
 
 ## Widgets
 
+![Barmeter widgets on the desktop: CPU, GPU and RAM, then battery, network and SSD, in small and medium sizes with live charts](docs/images/widgets.png)
+
 CPU, RAM, GPU, SSD, Network, Battery and Bluetooth widgets, in small and medium sizes, for your
 desktop and Notification Center. While Barmeter is running they update every 2 seconds, even for
 items you hide from the menu bar. When it quits, they keep the last readings.
