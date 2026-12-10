@@ -57,6 +57,55 @@ a year or longer. Each week it puts the last one against the one before, with up
 recommendations that say why, what to do and their source, and can notify you when the report is
 ready. Per-app usage is optional and off by default.
 
+## Command line and MCP server
+
+The Homebrew version also installs `barmeter`, a command-line tool that reads the same history as the
+weekly report and the Mac's status now. It can serve them to an AI tool, such as Claude, Cursor or
+Codex, as a local MCP server. The Mac App Store version does not include it.
+
+| Command | Prints (JSON) |
+| --- | --- |
+| `barmeter status` | The Mac now: CPU, memory, GPU, battery, disk and thermal state |
+| `barmeter history` | One record per hour, and a summary of the range (`--hours N`, or `--from` and `--to`) |
+| `barmeter apps` | CPU time and peak memory per app, if per-app history is on |
+| `barmeter report` | The weekly report and its recommendations (`--week last`, `current` or a date) |
+| `barmeter mcp` | Serves all of this to an AI tool over MCP (stdio); the tool starts it, you do not |
+
+Connect your AI tool:
+
+```sh
+# Claude Code
+claude mcp add --scope user barmeter -- barmeter mcp
+
+# Codex
+codex mcp add barmeter -- barmeter mcp
+```
+
+For Claude Desktop, add this to `~/Library/Application Support/Claude/claude_desktop_config.json`; for
+Cursor, add it to `~/.cursor/mcp.json`. Then quit and reopen the app. Apps opened from the Dock do
+not see Homebrew's folder, so this uses the full path: `/opt/homebrew/bin/barmeter` on a Mac with
+Apple silicon, `/usr/local/bin/barmeter` on a Mac with an Intel chip.
+
+```json
+{
+  "mcpServers": {
+    "barmeter": {
+      "command": "/opt/homebrew/bin/barmeter",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+To let an AI agent do these steps for you, give it https://barmeter.app/mcp-setup.md: install or
+upgrade, register the server in the client the agent runs in, verify, and undo. The agent may still
+ask for your permission, depending on your settings.
+
+The tool opens the history read-only and never changes it, makes no network connections and sends
+nothing to us. What it returns goes only to the program that runs it: if you connect an AI tool, that
+tool and its provider receive it, under their own terms. App names are included only if you turn on
+per-app history.
+
 ## Make it yours
 
 ![Settings, CPU: show it in the menu bar, its update interval, its icon and label, the metric and the style](docs/images/settings.png)
@@ -80,11 +129,13 @@ second, network and disk every 2 seconds), for five minutes on a MacBook Pro wit
 Your Mac's business stays on your Mac.
 
 - Runs in the App Sandbox with Hardened Runtime.
-- No network use unless you turn on "Show public IP", which is off by default.
+- No network use unless you turn on "Show public IP" or the iCloud copy of the history, or agree to
+  send problem reports. All three are off by default.
 - No account, no analytics, no ads.
-- History and weekly reports stay on your Mac and are never uploaded.
-- If Barmeter quits unexpectedly or stops responding, macOS's report about it stays on your Mac.
-  Nothing is sent unless you choose to send it.
+- History and weekly reports stay on your Mac. The optional iCloud copy goes to your own private iCloud database, in encrypted fields, without per-app data.
+- The command-line tool and MCP server only read the history; what they return goes only to the program you connect.
+- If Barmeter quits unexpectedly or stops responding, it asks once whether to send problem reports
+  automatically. Nothing is sent unless you agree.
 
 ## Install
 
@@ -105,10 +156,11 @@ notarized by Apple. The app speaks 19 languages and follows your Mac's.
 
 Write to [support@barmeter.app](mailto:support@barmeter.app).
 
-If Barmeter quit unexpectedly or stopped responding, choose "Send Problem Report…" in any of its
-menus, or in Settings › Support. It opens an email to us in your own mail app with the report
-attached: the app and macOS versions, your Mac's model and where the app stopped. You can read it
-first; nothing is sent until you send the email.
+The first time Barmeter quits unexpectedly or stops responding, it asks whether to send problem
+reports automatically. With "Send Automatically", each report reaches us by itself over HTTPS: the
+app and macOS versions, your Mac's model and where the app stopped, nothing else. With "Don't
+Send", the report stays on your Mac until you choose "Send Problem Report…" in any of its menus or
+"Send…" in Settings › Support. You can change your choice there at any time.
 
 Barmeter is free, with no ads, tracking or in-app purchases. If it is useful to you, you can chip in
 at [barmeter.app](https://barmeter.app/).
