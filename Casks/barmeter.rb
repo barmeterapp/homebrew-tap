@@ -14,6 +14,7 @@ cask "barmeter" do
   depends_on macos: :sonoma
 
   app "Barmeter.app"
+  binary "#{appdir}/Barmeter.app/Contents/Helpers/barmeter"
 
   uninstall quit: "app.barmeter.Barmeter"
 
