@@ -116,13 +116,13 @@ Appearance makes the menu bar text larger and bolder, and Barmeter can launch at
 
 ## Light enough to forget
 
-Measured, not promised: a Release build with five items in the menu bar (CPU, memory and GPU every
-second, network and disk every 2 seconds), for five minutes on a MacBook Pro with Apple M6.
+Measured, not promised: Barmeter 1.5.2 as it installs, with its five items (CPU, memory, GPU, network
+and disk) on screen and updating every 2 seconds, for five minutes on a MacBook Pro with Apple M6.
 
 | | |
 | --- | --- |
-| CPU | 0.79% on average, 1.7% at the peak |
-| Memory | 21 MB resting in the menu bar with its cards closed, under 45 MB after opening them |
+| CPU | 1.23% on average, 2.3% at the peak |
+| Memory | 19 MB resting in the menu bar with its cards closed, under 45 MB after opening them |
 
 ## Privacy
 
