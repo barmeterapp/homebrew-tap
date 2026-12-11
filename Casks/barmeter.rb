@@ -17,8 +17,13 @@ cask "barmeter" do
   binary "#{appdir}/Barmeter.app/Contents/Helpers/barmeter"
 
   # macOS keeps drawing desktop widgets from the replaced app's extension and shows them empty
-  # until Notification Center restarts. It restarts on its own in a second.
+  # until Notification Center restarts. The app is registered first: a Notification Center that
+  # starts before macOS has registered the new extension stays empty too. It restarts in a second.
   postflight_steps do
+    run "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
+        args:         ["-f", "{{appdir}}/Barmeter.app"],
+        must_succeed: false,
+        print_stdout: true
     terminate_process "NotificationCenter",
                       notices: ["Restarting Notification Center so Barmeter's desktop widgets load the new version"]
   end
