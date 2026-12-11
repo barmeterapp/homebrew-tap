@@ -16,6 +16,13 @@ cask "barmeter" do
   app "Barmeter.app"
   binary "#{appdir}/Barmeter.app/Contents/Helpers/barmeter"
 
+  # macOS keeps drawing desktop widgets from the replaced app's extension and shows them empty
+  # until Notification Center restarts. It restarts on its own in a second.
+  postflight_steps do
+    terminate_process "NotificationCenter",
+                      notices: ["Restarting Notification Center so Barmeter's desktop widgets load the new version"]
+  end
+
   uninstall quit: "app.barmeter.Barmeter"
 
   zap trash: [
